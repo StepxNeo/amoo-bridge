@@ -62,7 +62,7 @@ class AgentBus extends EventEmitter {
         const ready = () => done(); const failed = error => done(error); const closed = () => done(fault('AgentBus closed before connect', 'ECONNCLOSED'));
         socket.once('connect', ready); socket.once('error', failed); socket.once('close', closed);
       });
-      const hello = await bus.call('connect', { minProtocol: 3, maxProtocol: 3, role: 'channel', client: { id: `amoo-desktop-${randomUUID()}`, displayName: 'Amoo Desktop', version: '1.0.0', platform: process.platform } });
+      const hello = await bus.call('connect', { minProtocol: 3, maxProtocol: 3, role: 'channel', client: { id: `amoo-desktop-${randomUUID()}`, displayName: 'Amoo Desktop', version: require('../../package.json').version, platform: process.platform } });
       if (!hello || hello.protocol !== 3) throw fault('AgentBus requires protocol 3', 'EPROTOCOL');
       bus.hello = hello; return bus;
     } catch (error) { await bus.close().catch(() => {}); throw error; }

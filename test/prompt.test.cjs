@@ -31,7 +31,7 @@ test('local reads opt-in, allowlisted, bounded, rejecting symlink escapes', asyn
   assert.ok(!(await buildPrompt(messages)).text.includes('local-secret'));
   const options = { fileInjection: true, fileRoots: [allowed] };
   const result = await buildPrompt(messages, options); assert.match(result.text, /local-secret/); assert.ok(!result.text.includes('outside-secret'));
-  if (process.platform !== 'win32') { const link = path.join(allowed, 'link.txt'); await fs.symlink(outside, link); assert.ok(!(await buildPrompt([{ role: 'user', content: `读取 ${link}` }], options)).text.includes('outside-secret')); }
+  if (process.platform !== 'win32') { const link = path.join(allowed, 'link.txt'); await fs.symlink(outside, link); assert.ok(!(await buildPrompt([{ role: 'user', content: `读取 "${link}"` }], options)).text.includes('outside-secret')); }
   await fs.writeFile(file, 'x'.repeat(100000));
   assert.ok((await buildPrompt(messages, options)).text.length <= LIMITS.total);
 });

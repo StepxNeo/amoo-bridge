@@ -1,0 +1,17 @@
+{
+  "version": "37.0.3",
+  "metadataUrl": "https://dl.google.com/android/repository/repository2-1.xml",
+  "provenance": "Downloaded exact-version archives over HTTPS from dl.google.com; SHA1 matched official SDK repository metadata; SHA256 computed from those verified bytes. SHA256 is a project pin, not a Google-published SHA256.",
+  "windows": {
+    "url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-win.zip",
+    "size": 8188601,
+    "sha1": "7fea85bc18d0480bc81d3603952d666f49496e5a",
+    "sha256": "89d108360a3bf2924d3bea837239edaccc22fd6ff5befd3787c4348a9fe4f09d"
+  },
+  "macos": {
+    "url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-darwin.zip",
+    "size": 16597626,
+    "sha1": "d48920e2650321710b4d15d3acd9e277d59cd55b",
+    "sha256": "df21339b9371fef9b19264404338dc686f59a88a1dce634b963da344909001d6"
+  }
+}

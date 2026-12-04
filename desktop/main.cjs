@@ -6,13 +6,13 @@ const { randomBytes } = require('node:crypto');
 const { Gateway } = require('./lib/gateway.cjs');
 const { Adb } = require('./lib/adb.cjs');
 const { replyText } = require('./lib/reply.cjs');
-if (process.argv.includes('--version')) { console.log('1.1.0'); app.exit(0); }
+if (process.argv.includes('--version')) { console.log(app.getVersion()); app.exit(0); }
 else if (!app.requestSingleInstanceLock()) app.quit();
 else {
   let win, tray, gateway, config, configPath, quitting = false, poll, adb, devices = [], deviceError = '', activeBus, saving = false, polling = false;
   const defaults = () => ({ port: 8788, apiKey: `sk-amoo-${randomBytes(24).toString('hex')}`, model: 'amoo-phone', adbPath: '', serial: '', sessionId: '', timeoutMs: 300000, autoStart: true, loginStart: false, fileInjection: false, fileRoots: [], allowedOrigins: [] });
   function newAdb() { return new Adb({ adbPath: config.adbPath || process.env.AMOO_ADB_PATH, resourcesPath: app.isPackaged ? process.resourcesPath : path.join(__dirname, '..', 'vendor-resources') }); }
-  function snapshot() { return { version: '1.1.0', config, devices, deviceError, running: Boolean(gateway?.server), port: gateway?.port, busy: gateway?.busy ?? false }; }
+  function snapshot() { return { version: app.getVersion(), config, devices, deviceError, running: Boolean(gateway?.server), port: gateway?.port, busy: gateway?.busy ?? false }; }
   function emit() { if (win && !win.isDestroyed()) win.webContents.send('state', snapshot()); }
   async function refresh() {
     if (polling || saving || quitting) return snapshot(); polling = true;

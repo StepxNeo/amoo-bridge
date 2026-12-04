@@ -66,7 +66,7 @@ class Gateway {
       res.writeHead(204, { 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Authorization, Content-Type' }); return res.end();
     }
     const pathname = new URL(req.url, 'http://127.0.0.1').pathname;
-    if (['/health', '/v1/health'].includes(pathname) && req.method === 'GET') return this.json(res, 200, { status: 'ok', mode: 'agentbus', version: '1.1.0' });
+    if (['/health', '/v1/health'].includes(pathname) && req.method === 'GET') return this.json(res, 200, { status: 'ok', mode: 'agentbus', version: require('../../package.json').version });
     if (!authorized(req.headers.authorization, config.apiKey)) return this.json(res, 401, errorBody('API Key 不正确', 'authentication_error'));
     if (pathname === '/v1/models' && req.method === 'GET') return this.json(res, 200, { object: 'list', data: [{ id: config.model, object: 'model', owned_by: 'local' }] });
     if (pathname !== '/v1/chat/completions' || req.method !== 'POST') return this.json(res, 404, errorBody('未知接口'));

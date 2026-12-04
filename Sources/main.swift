@@ -8,7 +8,8 @@ import Darwin
 // 网关：仅监听 127.0.0.1 的 OpenAI 兼容 HTTP 服务
 
 let kBundleID = "local.amoo.bridge.mac"
-let kVersion = "1.0.0"
+// Packaging writes the package.json / AMOO_VERSION value into this bundle key.
+let kVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "development"
 
 // MARK: - 配置
 
@@ -156,7 +157,7 @@ final class Gateway {
             addr.sin_addr.s_addr = inet_addr("127.0.0.1")
             let rc = withUnsafePointer(to: &addr) { ptr -> Int32 in
                 ptr.withMemoryRebound(to: sockaddr.self, capacity: 1) { sp in
-                    bind(fd, sp, socklen_t(MemoryLayout<sockaddr_in>.size))
+                    Darwin.bind(fd, sp, socklen_t(MemoryLayout<sockaddr_in>.size))
                 }
             }
             if rc != 0 {
@@ -809,7 +810,12 @@ final class DeviceMonitor {
         let fm = FileManager.default
         let custom = Store.adbPath.trimmingCharacters(in: .whitespacesAndNewlines)
         if !custom.isEmpty && fm.isExecutableFile(atPath: custom) { return custom }
-        // 随项目一起分发的 platform-tools：<项目根>/tools/platform-tools/adb
+        // Finder 启动时不依赖 PATH，也不依赖 .app 外面的项目目录。
+        if let resources = Bundle.main.resourceURL {
+            let bundled = resources.appendingPathComponent("vendor/platform-tools/adb").path
+            if fm.isExecutableFile(atPath: bundled) { return bundled }
+        }
+        // 保留旧开发目录的 fallback；正式发布始终使用上面的 bundle 内 adb。
         let projectRoot = Bundle.main.bundleURL
             .deletingLastPathComponent().deletingLastPathComponent()
         let bundled = projectRoot.appendingPathComponent("tools/platform-tools/adb").path
@@ -1134,6 +1140,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
 }
 
 // MARK: - 入口（单实例）
+
+// Smoke must exit before defaults, single-instance activation, GUI, timers or sockets.
+if CommandLine.arguments.contains("--version") {
+    print("Amoo Bridge \(kVersion)")
+    exit(0)
+}
 
 Store.register()
 signal(SIGPIPE, SIG_IGN)
