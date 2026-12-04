@@ -1,17 +1,17 @@
-# Windows x64：安装、开发、打包与验证（1.1.1）
+# Windows x64：安装、开发、打包与验证（1.1.2）
 
 Windows 使用 Electron + Node.js，入口为 `desktop/main.cjs`；目标产物为 x64 NSIS 每用户安装器和含运行时/ADB 的 ZIP。**macOS 另走原生 Swift universal DMG + ZIP 链路，仍是旧 UI 自动化，并未使用本页的 AgentBus 实现。** 普通用户先看 [README](../README.md)。
 
 ## 下载与安装
 
-从 [GitHub Releases](https://github.com/StepxNeo/amoo-bridge/releases) 获取 v1.1.1 prerelease。**只有 release 工作流成功后才会有资产；当前文档不证明 Windows 构建、上传或真机验证已完成。** 目标资产：
+从 [GitHub Releases](https://github.com/StepxNeo/amoo-bridge/releases) 获取 v1.1.2 prerelease。**只有 release 工作流成功后才会有资产；当前文档不证明 Windows 构建、上传或真机验证已完成。** 目标资产：
 
-- `Amoo Bridge-1.1.1-Setup-x64.exe`：NSIS 每用户安装器，不请求提权，可选安装路径。
-- `Amoo Bridge-1.1.1-x64.zip`：完整解压后运行 `Amoo Bridge.exe`，含 Electron runtime 和固定 Google Platform-Tools 37.0.3。
+- `Amoo Bridge-1.1.2-Setup-x64.exe`：NSIS 每用户安装器，不请求提权，可选安装路径。
+- `Amoo Bridge-1.1.2-x64.zip`：完整解压后运行 `Amoo Bridge.exe`，含 Electron runtime 和固定 Google Platform-Tools 37.0.3。
 - `SHA256SUMS.txt`：核对同次发布的归档完整性。
 
 ```powershell
-Get-FileHash '.\Amoo Bridge-1.1.1-Setup-x64.exe' -Algorithm SHA256
+Get-FileHash '.\Amoo Bridge-1.1.2-Setup-x64.exe' -Algorithm SHA256
 ```
 
 将输出与清单同名条目比较，ZIP 同理；不一致停止安装。SHA256 不是签名或来源认证。
@@ -87,7 +87,7 @@ npm run smoke:win
 
 `build:win` 拒绝非 Windows 主机，验证 ADB 后调用 electron-builder，显式 `--publish never`；本地构建不会自动创建 Release。输出在 `release/`，文件名见上文。`artifacts:verify` 重新读取归档核对 SHA256，不是仅打印 hash。
 
-`smoke:win` 运行打包目录 ADB 的 `version`，并用 Electron 应用的 `--version` 检查应用版本：应精确输出 `1.1.1` 并以 0 退出，不打开窗口或启动网关。可以检查 ZIP 解压/安装后的程序：
+`smoke:win` 运行打包目录 ADB 的 `version`，并用 Electron 应用的 `--version` 检查应用版本：应精确输出 `1.1.2` 并以 0 退出，不打开窗口或启动网关。可以检查 ZIP 解压/安装后的程序：
 
 ```powershell
 node scripts/smoke-windows.cjs 'C:\SomeDirectory\Amoo Bridge.exe'
@@ -104,7 +104,7 @@ node scripts/smoke-windows.cjs 'C:\SomeDirectory\Amoo Bridge.exe'
 - tag 触发的成功运行发布 **GitHub prerelease**，附归档与校验清单；手动运行用于构建验证，不应假定会发布 Release。
 - 未签名/未真机验证的状态应保留在发行说明里；CI 通过不等于可宣称生产可用。
 
-当前没有配置用于远端 API 操作的 auth，不代表不能发布：有权限的维护者可通过 SSH `git push origin v1.1.1` 触发 tag 工作流；GitHub Actions 发布依赖工作流自己的权限配置。不要向仓库写入个人 token。**推送成功只代表触发，不代表构建或发布成功**；在 [Actions](https://github.com/StepxNeo/amoo-bridge/actions) 和 [Releases](https://github.com/StepxNeo/amoo-bridge/releases) 确认最终结果。
+当前没有配置用于远端 API 操作的 auth，不代表不能发布：有权限的维护者可通过 SSH `git push origin v1.1.2` 触发 tag 工作流；GitHub Actions 发布依赖工作流自己的权限配置。不要向仓库写入个人 token。**推送成功只代表触发，不代表构建或发布成功**；在 [Actions](https://github.com/StepxNeo/amoo-bridge/actions) 和 [Releases](https://github.com/StepxNeo/amoo-bridge/releases) 确认最终结果。
 
 ## 实现范围与安全边界
 

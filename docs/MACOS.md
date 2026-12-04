@@ -16,7 +16,7 @@ bash build.sh                    # 读取 package.json 版本
 bash scripts/package-macos.sh    # 重新构建，并生成 DMG / ZIP / SHA256
 
 # 可选：统一覆盖 app 内版本、smoke 预期与产物名称
-AMOO_VERSION=1.1.1 bash scripts/package-macos.sh
+AMOO_VERSION=1.1.2 bash scripts/package-macos.sh
 # VERSION 也可作为版本 fallback；AMOO_VERSION 优先。
 # AMOO_BUILD_NUMBER 可单独设置 CFBundleVersion；默认与发布版本相同。
 ```
@@ -52,11 +52,11 @@ ADB 查找顺序保留用户手动设置优先，其后是 bundle 内 `Contents/
 
 ## 发行产物
 
-`package-macos.sh` 总是先运行 `build.sh`，不接受旧的/未知架构 `.app` 跳过构建。以版本 `1.1.1` 为例：
+`package-macos.sh` 总是先运行 `build.sh`，不接受旧的/未知架构 `.app` 跳过构建。以版本 `1.1.2` 为例：
 
 ```text
-release/Amoo-Bridge-1.1.1-macos-universal.dmg
-release/Amoo-Bridge-1.1.1-macos-universal.zip
+release/Amoo-Bridge-1.1.2-macos-universal.dmg
+release/Amoo-Bridge-1.1.2-macos-universal.zip
 release/SHA256SUMS-macos.txt
 ```
 

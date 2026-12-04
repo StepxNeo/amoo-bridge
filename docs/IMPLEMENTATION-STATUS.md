@@ -1,8 +1,8 @@
-# 1.1.1 实现与验证状态
+# 1.1.2 实现与验证状态
 
 本文区分**实现/配置目标**和**实际运行证据**。文档更新本身不证明构建、上传或真机互通已经成功；维护者应在本轮实际检查结束后更新验证结果，不把计划写成完成。
 
-## 1.1.1 交付目标与平台边界
+## 1.1.2 交付目标与平台边界
 
 | 平台 | 实现 | 目标产物 | 尚不能据此声称 |
 | --- | --- | --- | --- |
@@ -15,7 +15,7 @@
 - `.github/workflows/release.yml` 目标为 `push tags v*` 和 `workflow_dispatch` 双平台构建；tag 触发成功后发布 GitHub **prerelease**，保留未签名/未真机验证提示。工作流已配置不等于工作流已成功运行。
 - 当前没有远端 API auth，但有权限的维护者可通过 SSH 推 tag；触发、构建成功、发布成功是三个不同状态。资产只有在发布运行成功后才出现在 [Releases](https://github.com/StepxNeo/amoo-bridge/releases)，运行状态见 [Actions](https://github.com/StepxNeo/amoo-bridge/actions)。
 
-## 历史实际验证记录（不是本轮 1.1.1 验收）
+## 历史实际验证记录（不是本轮 1.1.2 验收）
 
 此前实现记录的环境为 Linux / Node 22.22.1：
 
@@ -25,16 +25,16 @@
 - 当时入口/preload/UI/脚本的 `node --check` 与 `git diff --check` 通过。
 - 当时官方 npm registry 审计报告 7 项开发打包链传递依赖告警（6 moderate、1 high，minimatch/tar）；这是历史快照，不是本轮重新审计结论，更不是供应链安全证明。
 
-不得沿用以上数字来声称新增 1.1.1 下载、macOS 打包和发布链路已经通过。当前轮次的命令、测试数和结果由维护者实际执行后追加/更新。
+不得沿用以上数字来声称新增 1.1.2 下载、macOS 打包和发布链路已经通过。当前轮次的命令、测试数和结果由维护者实际执行后追加/更新。
 
 ## 本轮状态：待 CI / 真机确认
 
 | 检查 | 文档阶段状态 |
 | --- | --- |
-| 1.1.1 当前源码单元测试、语法/格式检查 | Linux Node 22：`npm test` 37/37 通过；`bash -n`、Node 语法及 `git diff --check` 通过；Windows CI 同样通过测试 |
+| 1.1.2 当前源码单元测试、语法/格式检查 | Linux Node 22：`npm test` 37/37 通过；`bash -n`、Node 语法及 `git diff --check` 通过；Windows CI 同样通过测试 |
 | 固定 37.0.3 下载与锁值校验 | 已从 Google HTTPS 下载两个归档，SHA1 匹配官方 SDK 元数据并计算 SHA256；两平台 CI 下载验证通过 |
-| macOS universal 编译、随包 ADB 架构、DMG/ZIP、校验和与 smoke | 待 macOS CI / 原生环境结果 |
-| Windows NSIS/ZIP、校验和、解压/安装后 smoke | 待 Windows CI / 原生环境结果 |
+| macOS universal 编译、随包 ADB 架构、DMG/ZIP、校验和与 smoke | [原生 CI 47257075945](https://github.com/StepxNeo/amoo-bridge/actions/runs/47257075945) 通过；主程序双架构存在性及 Intel runner 启动通过，Apple Silicon 尚未实机运行 |
+| Windows NSIS/ZIP、校验和、解压/安装后 smoke | 同次 Windows CI 通过，包括真实静默安装、解压后应用与内置 ADB 检查 |
 | tag 触发、双平台 job、prerelease 和最终资产 | 待远端发布运行；不预先声称存在 |
 | Mac Apple Silicon / Intel 设备上的安装和真实聊天 | 待真机 |
 | Windows 实体机 + 安卓 USB/无线、会话与真实请求 | 待真机 |

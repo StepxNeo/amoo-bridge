@@ -3,7 +3,7 @@
 - macOS：原生 Swift / AppKit 应用，Universal（Apple Silicon + Intel），DMG 拖入 Applications 安装，另提供 ZIP。
 - Windows：Electron 桌面网关，x64 每用户 NSIS Setup.exe 和便携 ZIP；AgentBus 3 通道支持 USB / 无线 ADB。
 - 两个平台均内置固定版本 Google platform-tools 37.0.3，构建前核对项目锁定的归档大小、SHA1 与 SHA256；保留第三方许可通知。
-- SHA256SUMS.txt 对应 Windows 产物，SHA256SUMS-macos.txt 对应 macOS 产物。
+- 发布后的 SHA256SUMS.txt 汇总两个平台的四个安装/归档文件；SHA256SUMS-macos.txt 另列 macOS 产物。各平台 Actions artifact 内保留各自构建时的清单。
 
 ### 安装与安全提示
 

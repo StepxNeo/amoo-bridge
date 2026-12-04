@@ -1,10 +1,10 @@
-# Amoo Bridge 1.1.1
+# Amoo Bridge 1.1.2
 
 让电脑上的 OpenAI 兼容聊天客户端使用安卓手机里的 Amoo。**非官方工具，需要自己的安卓设备、Amoo 和可用的手机会话，不是云端模型服务。**
 
 ## 下载与平台区别
 
-前往 [GitHub Releases](https://github.com/StepxNeo/amoo-bridge/releases) 查找 **v1.1.1 prerelease**。只有发布工作流实际成功后，页面才会出现对应资产；本 README 不代表构建或上传已经完成。当前目标是未签名、尚待真机验证的预发布版本，不应视为稳定发行版。
+前往 [GitHub Releases](https://github.com/StepxNeo/amoo-bridge/releases) 查找 **v1.1.2 prerelease**。只有发布工作流实际成功后，页面才会出现对应资产；本 README 不代表构建或上传已经完成。当前目标是未签名、尚待真机验证的预发布版本，不应视为稳定发行版。
 
 | 项目 | macOS | Windows |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ API Key: 复制应用窗口/设置中的值（Mac 默认 sk-amoo；Windows 是�
 
 ## 文件与隐私：两个平台务必分开看
 
-**Mac 保留旧风险，没有在 1.1.1 中同步完成安全重写：**
+**Mac 保留旧风险，没有在 1.1.2 中同步完成安全重写：**
 
 - 默认 key 是公开固定值 `sk-amoo`，不是随机秘密；使用前请更改。仅监听回环也不能防止本机其他进程访问。
 - 消息里出现可访问的绝对路径或 `~/...` 时，会尝试读取本机文件并发送给手机 Amoo；file part 也可能被转为文本。没有 Windows 的默认关闭和授权目录白名单。不要输入敏感路径或把不可信客户端接入网关。
@@ -99,7 +99,7 @@ npm test
 node scripts/fetch-platform-tools.cjs --platform windows
 npm run build:win
 # macOS 主机（Xcode Command Line Tools）：
-node scripts/fetch-platform-tools.cjs --platform darwin
+node scripts/fetch-platform-tools.cjs --platform macos
 npm run build:mac
 ```
 
@@ -107,7 +107,7 @@ npm run build:mac
 
 固定下载脚本按锁文件取得 Google Platform-Tools **37.0.3**：先用官方仓库 metadata 提供的 **SHA1** 核对归档，再记录/锁定 **SHA256** 供后续可复现校验。**锁文件 SHA256 是维护者计算并锁定的值，不是 Google 官方 SHA256 声明。** 不使用 `latest` 别名；打包必须内置真实工具和上游 NOTICE。
 
-`.github/workflows/release.yml` 的目标触发方式是 `push tags v*` 与 `workflow_dispatch`，构建双平台；tag 触发时上传到 GitHub **prerelease**，手动运行用于构建验证。CI 实际结果和资产以 Actions / Releases 页面为准。当前未配置 API auth；具备远端权限的维护者仍可通过 SSH 推 tag（例如 `git push origin v1.1.1`）触发工作流，不需要把 API token 写进仓库。该操作不是用户安装步骤。
+`.github/workflows/release.yml` 在 `main` 推送、`push tags v*` 与 `workflow_dispatch` 时构建双平台；tag 触发时上传到 GitHub **prerelease**，手动运行用于构建验证。CI 实际结果和资产以 Actions / Releases 页面为准。当前未配置 API auth；具备远端权限的维护者仍可通过 SSH 推 tag（例如 `git push origin v1.1.2`）触发工作流，不需要把 API token 写进仓库。该操作不是用户安装步骤。
 
 ### 检查 SHA256
 
@@ -120,7 +120,7 @@ shasum -a 256 -c SHA256SUMS.txt
 
 ```powershell
 # Windows：计算所下载文件，并与清单中的同名条目逐字比较
-Get-FileHash '.\Amoo Bridge-1.1.1-Setup-x64.exe' -Algorithm SHA256
+Get-FileHash '.\Amoo Bridge-1.1.2-Setup-x64.exe' -Algorithm SHA256
 ```
 
 ZIP/DMG 同样可计算核对；清单必须来自同次发布。任何不一致都停止安装。清单和资产若同时被替换，哈希不能证明真实性；当前没有签名认证。
