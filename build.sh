@@ -20,7 +20,7 @@ TOOLS="${AMOO_PLATFORM_TOOLS_DIR:-$ROOT/vendor/platform-tools}"
 [[ -x "$TOOLS/adb" ]] || fail "Missing executable macOS adb: $TOOLS/adb (download official platform-tools-darwin first)."
 # Do not relabel an Intel-only or Windows adb as a universal macOS release.
 file -b "$TOOLS/adb" | /usr/bin/grep -q 'Mach-O' || fail "adb must be a macOS Mach-O executable."
-lipo -verify_arch arm64 x86_64 "$TOOLS/adb"
+lipo "$TOOLS/adb" -verify_arch arm64 x86_64
 lipo -archs "$TOOLS/adb"
 "$TOOLS/adb" version
 SDK="$(xcrun --sdk macosx --show-sdk-path)"
@@ -38,7 +38,7 @@ for arch in arm64 x86_64; do
 done
 lipo -create "$WORK/AmooBridgeMac-arm64" "$WORK/AmooBridgeMac-x86_64" \
   -output "$STAGED/Contents/MacOS/AmooBridgeMac"
-lipo -verify_arch arm64 x86_64 "$STAGED/Contents/MacOS/AmooBridgeMac"
+lipo "$STAGED/Contents/MacOS/AmooBridgeMac" -verify_arch arm64 x86_64
 lipo -archs "$STAGED/Contents/MacOS/AmooBridgeMac"
 echo "[2/5] Bundle resources and official platform-tools"
 cp "$ROOT/Resources/index.html" "$STAGED/Contents/Resources/index.html"

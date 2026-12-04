@@ -26,7 +26,7 @@ trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK/volume" "$OUT"
 codesign --verify --deep --strict --verbose=2 "$APP"
 for executable in "$BIN" "$ADB"; do
-  lipo -verify_arch arm64 x86_64 "$executable"
+  lipo "$executable" -verify_arch arm64 x86_64
   lipo -archs "$executable"
 done
 "$ADB" version

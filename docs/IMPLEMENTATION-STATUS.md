@@ -31,8 +31,8 @@
 
 | 检查 | 文档阶段状态 |
 | --- | --- |
-| 1.1.1 当前源码单元测试、语法/格式检查 | 待维护者填写实际命令和结果 |
-| 固定 37.0.3 下载与锁值校验 | 待本轮实际运行记录 |
+| 1.1.1 当前源码单元测试、语法/格式检查 | Linux Node 22：`npm test` 37/37 通过；`bash -n`、Node 语法及 `git diff --check` 通过；Windows CI 同样通过测试 |
+| 固定 37.0.3 下载与锁值校验 | 已从 Google HTTPS 下载两个归档，SHA1 匹配官方 SDK 元数据并计算 SHA256；两平台 CI 下载验证通过 |
 | macOS universal 编译、随包 ADB 架构、DMG/ZIP、校验和与 smoke | 待 macOS CI / 原生环境结果 |
 | Windows NSIS/ZIP、校验和、解压/安装后 smoke | 待 Windows CI / 原生环境结果 |
 | tag 触发、双平台 job、prerelease 和最终资产 | 待远端发布运行；不预先声称存在 |
