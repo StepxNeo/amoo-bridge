@@ -35,7 +35,7 @@
 | 固定 37.0.3 下载与锁值校验 | 已从 Google HTTPS 下载两个归档，SHA1 匹配官方 SDK 元数据并计算 SHA256；两平台 CI 下载验证通过 |
 | macOS universal 编译、随包 ADB 架构、DMG/ZIP、校验和与 smoke | [原生 CI 47257075945](https://github.com/StepxNeo/amoo-bridge/actions/runs/47257075945) 通过；主程序双架构存在性及 Intel runner 启动通过，Apple Silicon 尚未实机运行 |
 | Windows NSIS/ZIP、校验和、解压/安装后 smoke | 同次 Windows CI 通过，包括真实静默安装、解压后应用与内置 ADB 检查 |
-| tag 触发、双平台 job、prerelease 和最终资产 | 待远端发布运行；不预先声称存在 |
+| tag 触发、双平台 job、prerelease 和最终资产 | [v1.1.2 发布运行 47257655670](https://github.com/StepxNeo/amoo-bridge/actions/runs/47257655670) 成功；[Release](https://github.com/StepxNeo/amoo-bridge/releases/tag/v1.1.2) 已核实四个安装/归档资产和校验清单 |
 | Mac Apple Silicon / Intel 设备上的安装和真实聊天 | 待真机 |
 | Windows 实体机 + 安卓 USB/无线、会话与真实请求 | 待真机 |
 

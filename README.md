@@ -4,7 +4,17 @@
 
 ## 下载与平台区别
 
-前往 [GitHub Releases](https://github.com/StepxNeo/amoo-bridge/releases) 查找 **v1.1.2 prerelease**。只有发布工作流实际成功后，页面才会出现对应资产；本 README 不代表构建或上传已经完成。当前目标是未签名、尚待真机验证的预发布版本，不应视为稳定发行版。
+**[v1.1.2 预览版已发布](https://github.com/StepxNeo/amoo-bridge/releases/tag/v1.1.2)**，双平台原生 CI 构建与安装/归档基础检查通过。手机互通仍待真机验证；这不是已签名的稳定发行版。
+
+| 下载 | 文件 |
+| --- | --- |
+| macOS 安装映像（Apple Silicon + Intel，约 18 MB） | [DMG](https://github.com/StepxNeo/amoo-bridge/releases/download/v1.1.2/Amoo-Bridge-1.1.2-macos-universal.dmg) |
+| macOS 完整应用归档 | [ZIP](https://github.com/StepxNeo/amoo-bridge/releases/download/v1.1.2/Amoo-Bridge-1.1.2-macos-universal.zip) |
+| Windows x64 安装器（约 122 MB） | [Setup.exe](https://github.com/StepxNeo/amoo-bridge/releases/download/v1.1.2/Amoo.Bridge-1.1.2-Setup-x64.exe) |
+| Windows x64 便携归档（约 154 MB） | [ZIP](https://github.com/StepxNeo/amoo-bridge/releases/download/v1.1.2/Amoo.Bridge-1.1.2-x64.zip) |
+| 四个文件的完整性校验 | [SHA256SUMS.txt](https://github.com/StepxNeo/amoo-bridge/releases/download/v1.1.2/SHA256SUMS.txt) |
+
+GitHub 发布资产中的 Windows 文件名使用点号 `Amoo.Bridge`；本地构建及 Actions artifact 中为带空格的 `Amoo Bridge`。
 
 | 项目 | macOS | Windows |
 | --- | --- | --- |
@@ -120,7 +130,7 @@ shasum -a 256 -c SHA256SUMS.txt
 
 ```powershell
 # Windows：计算所下载文件，并与清单中的同名条目逐字比较
-Get-FileHash '.\Amoo Bridge-1.1.2-Setup-x64.exe' -Algorithm SHA256
+Get-FileHash '.\Amoo.Bridge-1.1.2-Setup-x64.exe' -Algorithm SHA256
 ```
 
 ZIP/DMG 同样可计算核对；清单必须来自同次发布。任何不一致都停止安装。清单和资产若同时被替换，哈希不能证明真实性；当前没有签名认证。

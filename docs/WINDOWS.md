@@ -4,7 +4,7 @@ Windows 使用 Electron + Node.js，入口为 `desktop/main.cjs`；目标产物�
 
 ## 下载与安装
 
-从 [GitHub Releases](https://github.com/StepxNeo/amoo-bridge/releases) 获取 v1.1.2 prerelease。**只有 release 工作流成功后才会有资产；当前文档不证明 Windows 构建、上传或真机验证已完成。** 目标资产：
+从 [v1.1.2 Release](https://github.com/StepxNeo/amoo-bridge/releases/tag/v1.1.2) 获取已发布的预览安装包；Windows 原生 CI 的构建、归档及真实静默安装 smoke 已通过，仍未验证实体手机。下列为本地构建文件名，GitHub 下载资产将 `Amoo Bridge` 规范化为 `Amoo.Bridge`：
 
 - `Amoo Bridge-1.1.2-Setup-x64.exe`：NSIS 每用户安装器，不请求提权，可选安装路径。
 - `Amoo Bridge-1.1.2-x64.zip`：完整解压后运行 `Amoo Bridge.exe`，含 Electron runtime 和固定 Google Platform-Tools 37.0.3。
