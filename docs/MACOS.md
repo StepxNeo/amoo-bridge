@@ -7,7 +7,7 @@ macOS 继续使用现有 **Swift + AppKit + WKWebView**：`Sources/main.swift`�
 - 在 **macOS** 上安装 Xcode / Command Line Tools（`xcode-select --install`）；需要可编译 macOS 12 的 macOS SDK、Swift 编译器、`lipo`、`codesign`、`ditto`、`hdiutil`。
 - 默认用 Node.js 读取仓库 `package.json` 的 `version`；显式指定 `AMOO_VERSION` 后无需 Node.js。
 - 目标是 macOS **12.0+**，主程序包含 **arm64 + x86_64** 两个 slice。在任一架构的 Mac 上交叉编译另一个 slice，不要求 Rosetta 来构建；smoke 只执行本机可运行的 slice。
-- 从 [Google 官方 platform-tools 下载页](https://developer.android.com/tools/releases/platform-tools) 获取 [macOS ZIP](https://dl.google.com/android/repository/platform-tools-latest-darwin.zip)，解压后的完整 `platform-tools` 放入 `vendor/platform-tools/`。不要混入 Windows/Linux 文件或仅 Intel 的旧版 adb。下载与来源/校验记录由供应步骤负责；构建脚本**不联网、不自动下载、不伪造供应校验**。
+- 先执行 `node scripts/fetch-platform-tools.cjs --platform macos`，下载 Google 官方固定 37.0.3 归档，核对锁文件中的大小、SHA1 与 SHA256 后放入 `vendor/platform-tools/`。SHA1 来自官方 SDK 元数据，SHA256 是经核对字节的项目锁值，不是 Google 官方 SHA256 声明。不要混入 Windows/Linux 文件或仅 Intel 的旧版 adb；`build.sh` 本身不联网下载。
 - `vendor/platform-tools/adb` 必须可执行且是含 arm64、x86_64 的 Mach-O；必要时先 `chmod +x vendor/platform-tools/adb`。`AMOO_PLATFORM_TOOLS_DIR` 可指定另一份已下载的完整目录。保留其 `NOTICE.txt` 等官方许可文件。
 
 ```bash

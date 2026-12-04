@@ -28,4 +28,12 @@ function verifyAdb(directory = path.join(root, 'vendor', 'platform-tools')) {
   return directory;
 }
 module.exports = verifyAdb;
-if (require.main === module) verifyAdb(process.argv[2] && path.resolve(process.argv[2]));
+if (require.main === module) {
+  try { verifyAdb(process.argv[2] && path.resolve(process.argv[2])); }
+  catch (error) {
+    const message = `${error.stack ?? error.message}\nstdout: ${error.stdout ?? ''}\nstderr: ${error.stderr ?? ''}`;
+    console.error(message);
+    if (process.env.GITHUB_ACTIONS) console.error(`::error title=Native ADB verification::${message.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')}`);
+    process.exitCode = 1;
+  }
+}
