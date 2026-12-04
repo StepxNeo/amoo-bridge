@@ -13,3 +13,11 @@ DEVELOPMENT.md
 
 # WorkBuddy 本地工作数据（非临时缓存，但不纳入版本库）
 .workbuddy/
+
+# Electron/npm local dependencies and Windows packaging output
+node_modules/
+release/
+vendor/platform-tools/
+*.log
+.env
+.env.local

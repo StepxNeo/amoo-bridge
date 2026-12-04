@@ -1,0 +1,51 @@
+{
+  "name": "amoo-bridge",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Amoo Bridge desktop gateway",
+  "main": "desktop/main.cjs",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "adb:verify": "node scripts/verify-adb.cjs",
+    "build:win": "node scripts/build-windows.cjs",
+    "artifacts:hash": "node scripts/artifact-hashes.cjs",
+    "artifacts:verify": "node scripts/artifact-hashes.cjs --check",
+    "smoke:win": "node scripts/smoke-windows.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.6.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.amoo.bridge",
+    "productName": "Amoo Bridge",
+    "directories": { "output": "release" },
+    "files": [
+      "desktop/**/*", "src/**/*", "public/**/*", "assets/**/*",
+      "package.json", "THIRD_PARTY_NOTICES.md"
+    ],
+    "extraResources": [
+      { "from": "vendor/platform-tools", "to": "tools/platform-tools", "filter": ["**/*"] },
+      { "from": "THIRD_PARTY_NOTICES.md", "to": "THIRD_PARTY_NOTICES.md" }
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "zip", "arch": ["x64"] }],
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "${productName}-${version}-Setup-${arch}.${ext}",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": null
+  }
+}

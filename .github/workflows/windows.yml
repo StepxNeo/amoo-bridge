@@ -1,0 +1,85 @@
+name: Windows tests and verified packages
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      platform_tools_url:
+        description: 'Fixed Windows platform-tools ZIP HTTPS URL (not latest)'
+        required: true
+        type: string
+      platform_tools_sha256:
+        description: 'Independently verified SHA256 of that exact ZIP (64 hex characters)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    timeout-minutes: 15
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  package:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    timeout-minutes: 30
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Fetch pinned archive and enforce expected SHA256
+        shell: pwsh
+        env:
+          PLATFORM_TOOLS_URL: ${{ inputs.platform_tools_url }}
+          PLATFORM_TOOLS_SHA256: ${{ inputs.platform_tools_sha256 }}
+        run: ./scripts/fetch-platform-tools.ps1 -Url $env:PLATFORM_TOOLS_URL -Sha256 $env:PLATFORM_TOOLS_SHA256
+      - run: npm run build:win
+      - run: npm run artifacts:verify
+      - run: npm run smoke:win
+      - name: Smoke ZIP and per-user NSIS installation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $zipDir = Join-Path $env:RUNNER_TEMP 'amoo-zip'
+          Expand-Archive -LiteralPath "release/Amoo Bridge-$version-x64.zip" -DestinationPath $zipDir
+          node scripts/smoke-windows.cjs (Join-Path $zipDir 'Amoo Bridge.exe')
+          if ($LASTEXITCODE -ne 0) { throw 'ZIP smoke failed' }
+          $installDir = Join-Path $env:LOCALAPPDATA 'AmooBridge-CI-Smoke'
+          $installer = Join-Path $PWD "release/Amoo Bridge-$version-Setup-x64.exe"
+          # Explicitly select per-user even on an administrator-capable hosted runner.
+          # NSIS /D must be the final argument, with no embedded quotes.
+          $process = Start-Process -FilePath $installer -ArgumentList @('/S', '/currentuser', "/D=$installDir") -PassThru
+          if (-not $process.WaitForExit(120000)) {
+            Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+            throw 'NSIS installation timed out after 120 seconds'
+          }
+          $process.Refresh()
+          if ($process.ExitCode -ne 0) { throw "NSIS installation failed: $($process.ExitCode)" }
+          node scripts/smoke-windows.cjs (Join-Path $installDir 'Amoo Bridge.exe')
+          if ($LASTEXITCODE -ne 0) { throw 'Installed application smoke failed' }
+      - name: Upload verified artifacts (not a GitHub Release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Amoo-Bridge-Windows-x64
+          if-no-files-found: error
+          path: |
+            release/*-Setup-x64.exe
+            release/*-x64.zip
+            release/SHA256SUMS.txt
+          retention-days: 14
