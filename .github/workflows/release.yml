@@ -68,7 +68,18 @@ jobs:
           node-version: '24'
       - run: node scripts/fetch-platform-tools.cjs --platform macos
       - run: npm test
-      - run: npm run build:mac
+      - name: Build native Mac app and installers
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run build:mac 2>&1 | tee /tmp/amoo-macos-build.log || {
+            python3 - <<'PY'
+          import pathlib
+          text = pathlib.Path('/tmp/amoo-macos-build.log').read_text(errors='replace')[-45000:]
+          print('::error title=macOS native build::' + text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A'))
+          PY
+            exit 1
+          }
       - name: Verify checksums
         run: cd release && shasum -a 256 -c SHA256SUMS-macos.txt
       - uses: actions/upload-artifact@v4
