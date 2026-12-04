@@ -11,7 +11,7 @@
 
 - `npm run build:mac` 使用 `scripts/package-macos.sh`；原 `./build.sh` 保留，负责原生 app 构建。Mac 的 ad-hoc 签名只用于本地完整性，不是 Developer ID 签名或 Apple 公证。
 - `npm run build:win` 使用 Windows 原生打包链路；Electron 主进程、隔离 preload、本地界面以及 Node HTTP/ADB/AgentBus 实现独立于 Swift。
-- 固定下载入口：`node scripts/fetch-platform-tools.cjs --platform windows`（Mac 为 `--platform darwin`），锁文件为 `scripts/platform-tools.lock.json`。先通过官方 metadata 的 **SHA1** 核对归档，再计算/锁定 **SHA256** 用于后续可复现校验；**不是 Google 官方 SHA256 声明**，不用 `latest`。
+- 固定下载入口：`node scripts/fetch-platform-tools.cjs --platform windows`（Mac 为 `--platform macos`），锁文件为 `scripts/platform-tools.lock.json`。先通过官方 metadata 的 **SHA1** 核对归档，再计算/锁定 **SHA256** 用于后续可复现校验；**不是 Google 官方 SHA256 声明**，不用 `latest`。
 - `.github/workflows/release.yml` 目标为 `push tags v*` 和 `workflow_dispatch` 双平台构建；tag 触发成功后发布 GitHub **prerelease**，保留未签名/未真机验证提示。工作流已配置不等于工作流已成功运行。
 - 当前没有远端 API auth，但有权限的维护者可通过 SSH 推 tag；触发、构建成功、发布成功是三个不同状态。资产只有在发布运行成功后才出现在 [Releases](https://github.com/StepxNeo/amoo-bridge/releases)，运行状态见 [Actions](https://github.com/StepxNeo/amoo-bridge/actions)。
 

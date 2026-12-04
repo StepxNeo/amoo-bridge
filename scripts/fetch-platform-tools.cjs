@@ -16,12 +16,16 @@ async function main() {
   if (!pin || !['windows', 'macos'].includes(platform)) throw new Error('Use --platform windows|macos on the corresponding native build runner');
   if (platform === 'windows' && process.platform !== 'win32' || platform === 'macos' && process.platform !== 'darwin') throw new Error('Archive extraction/verification must run on the target native platform');
   const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'amoo-adb-'));
+  let stage = 'download';
   try {
+    console.log(`Fetching ${platform} ${lock.version}: ${pin.url}`);
     const response = await fetch(pin.url, { signal: AbortSignal.timeout(120000) });
     if (!response.ok || new URL(response.url).hostname !== 'dl.google.com') throw new Error('Official ADB download failed or redirected off trusted host');
+    stage = 'archive integrity';
     const bytes = Buffer.from(await response.arrayBuffer()); verifyArchive(bytes, pin);
     const archive = path.join(temp, 'platform-tools.zip'); await fs.writeFile(archive, bytes);
     const extracted = path.join(temp, 'extracted'); await fs.mkdir(extracted);
+    stage = 'extract and native ADB verification';
     if (platform === 'windows') {
       // Literal paths cross via environment, never interpolate user values into shell code.
       execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', 'Expand-Archive -LiteralPath $env:AMOO_ZIP -DestinationPath $env:AMOO_EXTRACT'], { env: { ...process.env, AMOO_ZIP: archive, AMOO_EXTRACT: extracted }, windowsHide: true, stdio: 'inherit', timeout: 60000 });
@@ -41,6 +45,11 @@ async function main() {
     await fs.cp(path.join(extracted, 'platform-tools'), destination, { recursive: true });
     await fs.writeFile(path.join(destination, 'AMOO_ARCHIVE_SOURCE.json'), JSON.stringify({ version: lock.version, ...pin, provenance: lock.provenance }, null, 2));
     console.log(`Verified ${platform} platform-tools ${lock.version}, SHA256 ${pin.sha256}`);
+  } catch (error) {
+    const message = `platform-tools ${platform}: ${stage}: ${error.stack ?? error.message}`;
+    console.error(message);
+    if (process.env.GITHUB_ACTIONS) console.error(`::error title=ADB ${stage}::${message.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')}`);
+    throw error;
   } finally { await fs.rm(temp, { recursive: true, force: true }); }
 }
 module.exports = { verifyArchive };
