@@ -27,8 +27,9 @@ async function main() {
     const extracted = path.join(temp, 'extracted'); await fs.mkdir(extracted);
     stage = 'extract and native ADB verification';
     if (platform === 'windows') {
-      // Literal paths cross via environment, never interpolate user values into shell code.
-      execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', 'Expand-Archive -LiteralPath $env:AMOO_ZIP -DestinationPath $env:AMOO_EXTRACT'], { env: { ...process.env, AMOO_ZIP: archive, AMOO_EXTRACT: extracted }, windowsHide: true, stdio: 'inherit', timeout: 60000 });
+      // Windows ships bsdtar; argv avoids PowerShell environment/quoting ambiguity.
+      execFileSync('tar.exe', ['-xf', archive, '-C', extracted], { windowsHide: true, stdio: 'inherit', timeout: 60000 });
+      await fs.access(path.join(extracted, 'platform-tools', 'adb.exe'));
       execFileSync(process.execPath, [path.join(__dirname, 'verify-adb.cjs'), path.join(extracted, 'platform-tools')], { stdio: 'inherit', timeout: 30000 });
     } else {
       execFileSync('/usr/bin/ditto', ['-x', '-k', archive, extracted], { stdio: 'inherit', timeout: 60000 });
